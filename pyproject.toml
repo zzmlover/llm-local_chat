@@ -1,0 +1,7 @@
+[project]
+name = "llm-local-chat"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+ependencies = ["requests>=2.31", "httpx","langchain","langchain-ollama","langchain-openai"]

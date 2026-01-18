@@ -4,4 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-ependencies = ["requests>=2.31", "httpx","langchain","langchain-ollama","langchain-openai"]
+dependencies = [
+    "httpx>=0.28.1",
+    "langchain>=1.2.6",
+    "langchain-ollama>=1.0.1",
+    "langchain-openai>=1.1.7",
+    "requests>=2.32.5",
+]

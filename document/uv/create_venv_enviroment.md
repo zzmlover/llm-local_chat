@@ -1,6 +1,8 @@
 
 
-在 Python 项目中使用 uv（由 Astral 开发的超快 Python 包安装器和解析器）来初始化项目并管理虚拟环境，是一种现代化、高效的方式。uv 支持创建虚拟环境、依赖管理、项目初始化等操作（从 v0.1+ 起逐步完善对项目结构的支持）。
+在 Python 项目中使用 uv（由 Astral 开发的超快 Python 包安装器和解析器）来初始化项目并管理虚拟环境，是一种现代化、高效的方式。
+
+uv 支持创建虚拟环境、依赖管理、项目初始化等操作（从 v0.1+ 起逐步完善对项目结构的支持）。
 
 以下是 使用 uv 初始化 Python 项目并设置虚拟环境 的完整流程：
 
@@ -172,17 +174,12 @@ uv sync      # 如果有 uv.lock
 uv pip install -r requirements.txt  # 如果你导出了 requirements
 
 ✅ 总结：uv 项目初始化核心命令
-功能   命令
-创建虚拟环境   uv venv
-
-安装包   uv pip install 
-
-导出依赖   uv pip freeze > requirements.txt
-
-生成 lock   uv lock
-
-同步 lock   uv sync
-
+功能         命令
+创建虚拟环境    uv venv
+安装包         uv pip install
+导出依赖       uv pip freeze > requirements.txt
+生成 lock     uv lock
+同步 lock     uv sync
 查看 Python 版本   uv python list
 
 💡 提示：uv 发展迅速，未来可能会加入 uv init 命令来自动生成 pyproject.toml。关注 https://github.com/astral-sh/uv 获取最新功能。

@@ -1,6 +1,6 @@
+在 Python 项目中使用 uv（由 Astral 开发的超快 Python 包安装器和解析器）来初始化项目并管理虚拟环境，是一种现代化、高效的方式。
 
-
-在 Python 项目中使用 uv（由 Astral 开发的超快 Python 包安装器和解析器）来初始化项目并管理虚拟环境，是一种现代化、高效的方式。uv 支持创建虚拟环境、依赖管理、项目初始化等操作（从 v0.1+ 起逐步完善对项目结构的支持）。
+uv 支持创建虚拟环境、依赖管理、项目初始化等操作（从 v0.1+ 起逐步完善对项目结构的支持）。
 
 以下是 使用 uv 初始化 Python 项目并设置虚拟环境 的完整流程：
 
@@ -46,22 +46,23 @@ uv venv --python 3.11
 虽然 uv 的很多命令（如 uv pip install）会自动使用 .venv，但为了在 shell 中直接使用 python/pip，建议激活：
 
 - Linux/macOS/WSL:
-    source .venv/bin/activate
-  
+  source .venv/bin/activate
+
 
 - Windows (cmd):
-    .venvScriptsactivate
-  
+  .venvScriptsactivate
+
 
 - Windows (PowerShell):
-    .venvScriptsActivate.ps1
-  
+  .venvScriptsActivate.ps1
 
 激活后，命令行前缀通常会显示 (.venv)。
 
 📦 步骤 4：初始化项目依赖（可选：生成 pyproject.toml）
 
-目前 uv 尚不提供类似 poetry init 的交互式项目初始化命令（截至 2026 年初），但你可以手动创建 pyproject.toml，或用其他工具生成后由 uv 管理依赖。
+目前 uv 尚不提供类似 poetry init 的交互式项目初始化命令（截至 2026 年初），但你可以手动创建 pyproject.toml，
+
+或用其他工具生成后由 uv 管理依赖。
 
 方式 A：手动创建最小 pyproject.toml
 
@@ -85,32 +86,33 @@ build-backend = "hatchling.build"
 ➕ 步骤 5：使用 uv 安装依赖
 
 安装生产依赖
-uv pip install requests httpx  # 示例包
+uv pip install requests httpx # 示例包
 
 这会自动安装到 .venv 中，并更新 uv.lock（如果启用了 lock）。
 
-⚠️ 注意：uv 默认 不会自动生成 requirements.txt 或 pyproject.toml 依赖列表。你需要手动维护 pyproject.toml 中的 dependencies 字段。
+⚠️ 注意：uv 默认 不会自动生成 requirements.txt 或 pyproject.toml 依赖列表。你需要手动维护 pyproject.toml 中的 dependencies
+字段。
 
 推荐做法：手动编辑 pyproject.toml，然后同步安装
 
 1. 编辑 pyproject.toml：
-      dependencies = ["requests>=2.31", "httpx"]
-   
+   dependencies = ["requests>=2.31", "httpx"]
+
 
 2. 同步安装（确保环境与声明一致）：
-      uv pip sync pyproject.toml
-   
+   uv pip sync pyproject.toml
+
    > ❌ 注意：截至 2026 年初，uv pip sync 仅支持 requirements.txt 格式，不直接支持 pyproject.toml。
 
    所以更实际的做法是：
 
-      # 手动安装你在 pyproject.toml 中声明的包
-   uv pip install requests httpx
-   
+   ```markdown
+    # 手动安装你在 pyproject.toml 中声明的包
+    uv pip install requests httpx
+    # 或者导出依赖：
+    uv pip freeze > requirements.txt
 
-   或者导出依赖：
-
-      uv pip freeze > requirements.txt
+```
 
 🔒（可选）生成 lock 文件
 
@@ -142,6 +144,7 @@ uv venv
 source .venv/bin/activate  # Linux/macOS
 
 4. 创建 pyproject.toml（手动）
+```markdown
 cat > pyproject.toml =3.9"
 dependencies = ["requests"]
 
@@ -149,16 +152,17 @@ dependencies = ["requests"]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 EOF
+```
 
 5. 安装依赖
-uv pip install requests
+   uv pip install requests
 
 6. （可选）生成 lock 文件
-uv lock
+   uv lock
 
 7. 运行代码
-echo 'import requests; print(requests.version)' > main.py
-python main.py
+   echo 'import requests; print(requests.version)' > main.py
+   python main.py
 
 🔄 与 GitHub 集成
 
@@ -166,24 +170,19 @@ python main.py
 
 git clone https://github.com/you/my-app.git
 cd my-app
-uv venv      # 创建虚拟环境
-uv sync      # 如果有 uv.lock
+uv venv # 创建虚拟环境
+uv sync # 如果有 uv.lock
 或
-uv pip install -r requirements.txt  # 如果你导出了 requirements
+uv pip install -r requirements.txt # 如果你导出了 requirements
 
 ✅ 总结：uv 项目初始化核心命令
-功能   命令
-创建虚拟环境   uv venv
-
-安装包   uv pip install 
-
-导出依赖   uv pip freeze > requirements.txt
-
-生成 lock   uv lock
-
-同步 lock   uv sync
-
-查看 Python 版本   uv python list
+功能 命令
+创建虚拟环境 uv venv
+安装包 uv pip install
+导出依赖 uv pip freeze > requirements.txt
+生成 lock uv lock
+同步 lock uv sync
+查看 Python 版本 uv python list
 
 💡 提示：uv 发展迅速，未来可能会加入 uv init 命令来自动生成 pyproject.toml。关注 https://github.com/astral-sh/uv 获取最新功能。
 

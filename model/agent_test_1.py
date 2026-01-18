@@ -1,3 +1,4 @@
+import requests
 from langchain.agents import create_agent
 from langchain_ollama import ChatOllama
 
